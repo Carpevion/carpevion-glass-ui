@@ -244,10 +244,17 @@ namespace Balu.LiquidGlass.Editor
             itemToggle.targetGraphic = itemBg;
             itemToggle.transition = Selectable.Transition.ColorTint;
             var itemLabel = AddTMP(item, "Item Label", "Option");
-            Stretch(itemLabel.rectTransform, 12, 2, 8, 2);
+            Stretch(itemLabel.rectTransform, 12, 2, 28, 2);
             itemLabel.fontSize = 22;
             itemLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            itemToggle.graphic = null;
+            var check = AddImage(item, "Selected Indicator", new Color(.35f, .85f, 1f, .95f));
+            check.rectTransform.anchorMin = new Vector2(1, .5f);
+            check.rectTransform.anchorMax = new Vector2(1, .5f);
+            check.rectTransform.pivot = new Vector2(1, .5f);
+            check.rectTransform.anchoredPosition = new Vector2(-8, 0);
+            check.rectTransform.sizeDelta = new Vector2(12, 12);
+            check.raycastTarget = false;
+            itemToggle.graphic = check;
             itemToggle.isOn = false;
 
             scroll.viewport = viewport;
@@ -352,6 +359,7 @@ namespace Balu.LiquidGlass.Editor
             var image = go.AddComponent<Image>();
             image.color = new Color(0.82f, 0.91f, 1f, 0.25f);
             go.AddComponent<GlassPanel>();
+            image.raycastTarget = false;
             Place(go, cmd);
         }
 
@@ -385,6 +393,7 @@ namespace Balu.LiquidGlass.Editor
             text.text = value;
             text.color = Color.white;
             text.fontSize = 24;
+            text.raycastTarget = false;
             return text;
         }
 

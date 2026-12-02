@@ -1,0 +1,14 @@
+{
+  "name": "UnityLiquidGlass.Tests",
+  "references": [
+    "UnityLiquidGlass.Runtime",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

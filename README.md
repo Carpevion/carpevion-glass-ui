@@ -38,7 +38,7 @@ The builder is in `Editor/LiquidGlassShowcaseBuilder.cs`; the runtime controller
 
 **Window → Package Manager → + → Add package from git URL…**
 
-`https://github.com/BalamuraleekrishnaCM/Unity-Liquid-Glass-UI.git`
+`https://github.com/Carpevion/carpevion-glass-ui.git`
 
 Package ID: `com.balu.unity-liquid-glass`
 
@@ -117,3 +117,7 @@ The shader provides a blurred backdrop sample, glass tint, frost, rim highlight,
 ## Validation status
 
 Source files are published, but this package has not been compiled or run inside Unity as part of this release. Before production use, validate clean imports and compilation in Unity 2022.3 LTS and Unity 6, verify every control's runtime interaction, and profile Built-in RP/URP on target mobile, desktop and XR devices.
+
+## Functional regression checks
+
+Run the Edit Mode tests from Window > General > Test Runner after enabling this package in the host project's manifest `testables` array. See [validation matrix](Documentation~/Validation.md) for the remaining device checks.

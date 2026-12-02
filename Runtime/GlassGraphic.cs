@@ -46,7 +46,6 @@ namespace Balu.LiquidGlass
         private void Awake()
         {
             Cache();
-            if (target) originalMaterial = target.material;
             Apply();
         }
 
@@ -89,6 +88,7 @@ namespace Balu.LiquidGlass
 
         public void Apply()
         {
+            if (!isActiveAndEnabled) return;
             if (!target) Cache();
             if (!target) return;
 
@@ -124,19 +124,26 @@ namespace Balu.LiquidGlass
             }
 
             target.material = runtimeMaterial;
-            target.color = Color.white;
+
         }
 
         private void OnRectTransformDimensionsChange() { if (isActiveAndEnabled) Apply(); }
 
         private void SetFloat(int id, float value)
         {
-            if (runtimeMaterial && runtimeMaterial.HasProperty(id)) runtimeMaterial.SetFloat(id, value);
+            if (runtimeMaterial && runtimeMaterial.HasProperty(id)) { runtimeMaterial.SetFloat(id, value); SyncMaskMaterial(id, value); }
         }
 
         private void SetColor(int id, Color value)
         {
-            if (runtimeMaterial && runtimeMaterial.HasProperty(id)) runtimeMaterial.SetColor(id, value);
+            if (runtimeMaterial && runtimeMaterial.HasProperty(id)) { runtimeMaterial.SetColor(id, value); if (target) { var rendered = target.materialForRendering; if (rendered && rendered != runtimeMaterial && rendered.HasProperty(id)) rendered.SetColor(id, value); } }
+        }
+
+        private void SyncMaskMaterial(int id, float value)
+        {
+            if (!target) return;
+            var rendered = target.materialForRendering;
+            if (rendered && rendered != runtimeMaterial && rendered.HasProperty(id)) rendered.SetFloat(id, value);
         }
 
         private void Cache()
@@ -149,12 +156,15 @@ namespace Balu.LiquidGlass
             }
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
-            if (target && target.material == runtimeMaterial)
+            if (target && runtimeMaterial && target.material == runtimeMaterial)
                 target.material = originalMaterial;
             DestroyRuntimeMaterial();
+            originalMaterialCaptured = false;
         }
+
+        private void OnDestroy() => OnDisable();
 
         private void DestroyRuntimeMaterial()
         {
